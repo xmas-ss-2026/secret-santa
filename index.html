@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Secret Santa</title>
+<meta name="claude:search" content="A Secret Santa gift page. Answer three riddles to unwrap a gift voucher code. Festive green and red gift tag design.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#14503c;--card:#fffaf0;--ink:#1d2b25;--red:#b3202a;--gold:#e3b04b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c2b21;--card:#17221d;--ink:#f3eee2;--red:#d9545c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c2b21;--card:#17221d;--ink:#f3eee2;--red:#d9545c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Georgia,serif;padding:32px 16px}
+main{max-width:420px;margin:auto;background:var(--card);border-radius:18px;padding:28px 24px;border-top:12px solid var(--red)}
+.hole{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--gold);margin:0 auto 16px}
+h1{text-align:center;margin:0 0 8px;font-size:2rem;line-height:1.2}
+p{text-align:center}
+fieldset{border:0;padding:0;margin:24px 0}
+legend{font-weight:bold;margin-bottom:8px}
+label{display:block;border:1px solid var(--gold);border-radius:10px;padding:10px 12px;margin-top:8px}
+button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--red);color:#fff;font:bold 1rem Georgia,serif}
+input{width:100%;padding:12px;border:1px solid var(--gold);border-radius:10px;font:inherit;background:transparent;color:inherit}
+#gift{display:none;border:2px dashed var(--gold);border-radius:12px;padding:12px;margin-top:16px}
+#code{font:bold 1.4rem monospace;user-select:all;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<div class="hole"></div>
+<h1>Secret Santa 🎅</h1>
+<div id="intro"><p>Ho ho ho! Your Secret Santa left you a gift, and it is wrapped tight.</p>
+<p><b>Guess who at Gwave?</b> Three riddles, three Gwave employees. Name them all to unwrap your gift.</p>
+<button type="button" onclick="intro.hidden=true;quiz.hidden=false;quiz.querySelector('input').focus()">Let’s go</button></div>
+<form id="quiz" hidden></form>
+<p id="msg" role="status"></p>
+<div id="gift"><p>Your Amazon gift voucher code</p><p id="code"></p><p>Merry Christmas! From your Secret Santa</p></div>
+</main>
+<script>
+// EDIT: your questions, answers and voucher code
+const CODE="YOUR-VOUCHER-CODE";
+const Q=[
+["Who is green, but definitely not the Hulk?","shreya"],
+["Who is always blue, except on Sundays?","Prashant"],
+["Who is brand new and golden brown?","cisco"]];
+const f=document.getElementById('quiz');
+f.innerHTML=Q.map((q,i)=>`<fieldset ${i?'hidden':''}>${i?'':'<p>Let’s start with an easy one!</p>'}<legend>${q[0]}</legend><input type="text" name="q${i}" aria-label="${q[0]}" autocomplete="off"></fieldset>`).join('')+'<button>Next</button>';
+let step=0;
+const pages=f.querySelectorAll('fieldset'),msg=document.getElementById('msg');
+f.addEventListener('submit',e=>{
+e.preventDefault();
+if(f['q'+step].value.trim().toLowerCase()!==Q[step][1].toLowerCase()){msg.textContent='Not quite right. Try again!';return}
+msg.textContent='';
+pages[step].hidden=true;
+if(++step<Q.length){pages[step].hidden=false;f['q'+step].focus();if(step===Q.length-1)f.querySelector('button').textContent='Unwrap my gift'}
+else{f.hidden=true;msg.textContent='You did it!';document.getElementById('code').textContent=CODE;document.getElementById('gift').style.display='block'}
+});
+</script>
+</body>
+</html>
