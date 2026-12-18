@@ -21,7 +21,7 @@ label{display:block;border:1px solid var(--gold);border-radius:10px;padding:10px
 button{width:100%;padding:14px;border:0;border-radius:10px;background:var(--red);color:#fff;font:bold 1rem Georgia,serif}
 input{width:100%;padding:12px;border:1px solid var(--gold);border-radius:10px;font:inherit;background:transparent;color:inherit}
 #gift{display:none;border:2px dashed var(--gold);border-radius:12px;padding:12px;margin-top:16px}
-#code{font:bold 1.4rem monospace;user-select:all;overflow-wrap:anywhere}
+#code{white-space:pre-line;font:bold 1.4rem monospace;user-select:all;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -33,11 +33,11 @@ input{width:100%;padding:12px;border:1px solid var(--gold);border-radius:10px;fo
 <button type="button" onclick="intro.hidden=true;quiz.hidden=false;quiz.querySelector('input').focus()">Let’s go</button></div>
 <form id="quiz" hidden></form>
 <p id="msg" role="status"></p>
-<div id="gift"><p>Your Amazon gift voucher code</p><p id="code"></p><p>Merry Christmas! From your Secret Santa</p></div>
+<div id="gift"><p>Your Tira Beauty gift card, worth ₹1000</p><p id="code"></p><p>Valid until 18 Dec 2027. Use it on the Tira website, app or in stores.</p><p><b>Belated happy birthday! 🎂</b><br>And Merry Christmas! 🎄<br>From your Secret Santa</p></div>
 </main>
 <script>
 // EDIT: your questions, answers and voucher code
-const CODE="YOUR-VOUCHER-CODE";
+const CODE="Card number\n1009760027251823\nPIN\n148817";
 const Q=[
 ["Who is green, but definitely not the Hulk?","shreya"],
 ["Who is always blue, except on Sundays?","Prashant"],
